@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Off2Online | Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #f2f2f2, #ffffff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-card {
+      background: white;
+      width: 420px;
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .login-card h1 {
+      color: #6a0dad;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    /* ROLE SELECTION */
+    .roles {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .role-box {
+      flex: 1;
+      padding: 15px;
+      border-radius: 12px;
+      border: 2px solid #ddd;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .role-box.active {
+      border-color: #6a0dad;
+      background: #f4ecfb;
+    }
+
+    .role-box h3 {
+      color: #6a0dad;
+      font-size: 16px;
+    }
+
+    /* FORM */
+    form {
+      display: none;
+      text-align: left;
+    }
+
+    form label {
+      font-size: 14px;
+      margin-top: 15px;
+      display: block;
+      color: #555;
+    }
+
+    form input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .login-btn {
+      width: 100%;
+      margin-top: 25px;
+      padding: 12px;
+      border: none;
+      border-radius: 30px;
+      background: #6a0dad;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .extra {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+    }
+
+    .extra a {
+      color: #6a0dad;
+      text-decoration: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="login-card">
+  <h1>Off2Online</h1>
+  <p class="subtitle">Login to your account</p>
+
+  <!-- Role Selection -->
+  <div class="roles">
+    <div class="role-box" onclick="selectRole('Seller', this)">
+      <h3>Seller</h3>
+      <p style="font-size:12px;color:#666;">Local shops & homemakers</p>
+    </div>
+    <div class="role-box" onclick="selectRole('Customer', this)">
+      <h3>Customer</h3>
+      <p style="font-size:12px;color:#666;">Buy from nearby sellers</p>
+    </div>
+  </div>
+
+  <!-- Login Form -->
+  <form id="loginForm">
+    <input type="hidden" id="role">
+
+    <label>Email / Phone</label>
+    <input type="text" placeholder="Enter email or phone" required>
+
+    <label>Password</label>
+    <input type="password" placeholder="Enter password" required>
+
+    <!-- <button class="login-btn">Login</button> -->
+    <button type="button" class="login-btn" onclick="loginUser()">Login</button>
+
+    <div class="extra">
+      Don't have an account?
+      <a href="signup.html">Sign Up</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  function selectRole(role, element) {
+    document.getElementById('role').value = role;
+
+    document.querySelectorAll('.role-box').forEach(box => {
+      box.classList.remove('active');
+    });
+
+    element.classList.add('active');
+    document.getElementById('loginForm').style.display = 'block';
+  }
+</script>
+<script>
+  function selectRole(role, element) {
+    document.getElementById('role').value = role;
+
+    document.querySelectorAll('.role-box').forEach(box => {
+      box.classList.remove('active');
+    });
+
+    element.classList.add('active');
+    document.getElementById('loginForm').style.display = 'block';
+  }
+
+  function loginUser() {
+    const role = document.getElementById('role').value;
+
+    if (!role) {
+      alert("Please select Seller or Customer");
+      return;
+    }
+
+    if (role === "Seller") {
+      window.location.href = "seller-dashboard.html";
+    } else {
+      window.location.href = "customer-dashboard.html";
+    }
+  }
+</script>
+
+</body>
+</html>
